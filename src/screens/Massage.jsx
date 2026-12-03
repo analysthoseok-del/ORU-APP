@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import AmbassadorVideo from '../components/AmbassadorVideo.jsx';
 import { useApp } from '../AppContext.js';
 import { MOVES, SAFETY } from '../data/content.js';
 import { mmss, THEMES } from '../lib/util.js';
@@ -76,7 +77,7 @@ export default function Massage() {
           <span>{cap}</span>
           {flow.mode !== 'move' && (
             <button className="btn line" style={{ height: 'auto', width: 'auto', padding: 0, fontWeight: 700, color: 'var(--moss)' }}
-              onClick={() => { closeFlow(); go('library'); }}>전체 10동작 보기</button>
+              onClick={() => { closeFlow(); go('library'); }}>전체 11동작 보기</button>
           )}
         </div>
       </div>
@@ -92,6 +93,7 @@ export default function Massage() {
           ))}
         </div>
       </div>
+      <AmbassadorVideo key={`v${k}-${mv[k]}`} move={M} paused={paused} />
       <div>
         <div className="eyebrow">동작 {k + 1} / {n} · {M.n}{flow.why && flow.why[mv[k]] ? ` · ${flow.why[mv[k]]} 긴장 맞춤` : ''}</div>
         <h2 className="h2" style={{ marginTop: 6 }}>{M.title}</h2>

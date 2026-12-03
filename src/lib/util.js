@@ -34,8 +34,9 @@ export function emoQuote(k, d) {
   return POOLS[r[0]][r[1]];
 }
 
-/* tension areas lead today's therapy; order follows 근육 풀기 → 림프 → 끌어올리기 */
-const rank = (m) => (m === 8 ? 0 : m === 0 ? 1 : 2);
+/* tension areas lead today's therapy; order follows 근육 풀기·이완 → 림프 → 끌어올리기
+   (move numbers: 0 림프 길 열기, 1 관자놀이 이완하기, 9 턱 근육 풀기) */
+const rank = (m) => (m === 9 || m === 1 ? 0 : m === 0 ? 1 : 2);
 export const safeOrder = (a) =>
   a.map((m, i) => [m, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map((x) => x[0]);
 export function personalMoves(base, areas) {

@@ -32,7 +32,7 @@ function Ghost({ children, onClick, soft, danger }) {
 }
 
 export default function Me() {
-  const { S, update, go, toast, setOverlay, wipeAll } = useApp();
+  const { S, update, go, toast, setOverlay, wipeAll, replayIntro } = useApp();
   const s = S.settings;
   const [name, setName] = useState(S.name);
   const [armed, setArmed] = useState(false);
@@ -144,8 +144,12 @@ export default function Me() {
           <Ghost onClick={() => { update(seedDays); toast('지난 5주 기록과 마음 체크인을 채웠어요. 기록 탭 → 나의 변화 기록에서 볼 수 있어요'); }}>채우기</Ghost>
         </div>
         <div className="set">
+          <div className="grow"><span className="lb">궁궐 문 인트로 다시 보기</span><div className="ds">앱을 열 때 나오는 문 열림 장면</div></div>
+          <Ghost soft onClick={replayIntro}>보기</Ghost>
+        </div>
+        <div className="set">
           <div className="grow"><span className="lb">첫 화면부터 다시 보기</span><div className="ds">기록은 그대로 두고 온보딩만 다시</div></div>
-          <Ghost soft onClick={() => { update((n) => { n.onboarded = false; }); go('onboard'); }}>보기</Ghost>
+          <Ghost soft onClick={() => { update((n) => { n.onboarded = false; }); go('onboard'); replayIntro(); }}>보기</Ghost>
         </div>
         <div className="set">
           <div className="grow"><span className="lb">모든 기록 지우기</span><div className="ds">{armed ? '한 번 더 누르면 모두 지워져요' : '처음 설치한 상태로 돌아가요'}</div></div>

@@ -5,6 +5,7 @@ import { now, todayKey, isDone, personalMoves, THEMES } from './lib/util.js';
 import { unlockAudio } from './lib/sound.js';
 import Icon from './components/Icon.jsx';
 import Overlay from './components/Overlay.jsx';
+import Intro from './components/Intro.jsx';
 import Onboard from './screens/Onboard.jsx';
 import Today from './screens/Today.jsx';
 import Library from './screens/Library.jsx';
@@ -35,6 +36,7 @@ export default function App() {
   const [flow, setFlow] = useState(null);
   const [overlay, setOverlay] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
+  const [intro, setIntro] = useState(1);
   const [back, setBack] = useState({ report: 'journal', growth: 'journal' });
   const viewRef = useRef(null);
   const toastTimer = useRef(0);
@@ -149,6 +151,8 @@ export default function App() {
     toast('모든 기록을 지웠어요');
   }, [go, toast]);
 
+  const replayIntro = useCallback(() => setIntro(Date.now()), []);
+
   // Escape closes overlays
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') setOverlay(null); };
@@ -158,8 +162,8 @@ export default function App() {
 
   const app = useMemo(() => ({
     S, update, route, tab, flow, setFlow, go, toast, startFlow, continueToday, nextStep, closeFlow,
-    stepLabel, overlay, setOverlay, back, openWith, wipeAll, scrollTop,
-  }), [S, update, route, tab, flow, go, toast, startFlow, continueToday, nextStep, closeFlow, stepLabel, overlay, back, openWith, wipeAll, scrollTop]);
+    stepLabel, overlay, setOverlay, back, openWith, wipeAll, scrollTop, replayIntro,
+  }), [S, update, route, tab, flow, go, toast, startFlow, continueToday, nextStep, closeFlow, stepLabel, overlay, back, openWith, wipeAll, scrollTop, replayIntro]);
 
   const Screen = SCREENS[route] || Today;
   const isTab = TABS.includes(route);
@@ -180,6 +184,7 @@ export default function App() {
         </nav>
         <Overlay />
         <div className="toast" role="status" aria-live="polite" hidden={!toastMsg}>{toastMsg}</div>
+        {intro > 0 && <Intro key={intro} onDone={() => setIntro(0)} />}
       </div>
     </AppCtx.Provider>
   );

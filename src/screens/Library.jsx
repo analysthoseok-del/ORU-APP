@@ -48,12 +48,13 @@ export default function Library() {
         <div className="small muted" style={{ marginTop: 12 }}>호흡 1분 · 페이셜 테라피 3분 · 한 줄 기록 1분 · {sel.slot} 추천</div>
         <button className="btn" style={{ marginTop: 12, height: 46 }} onClick={() => startFlow(libDay, 'full')}>이 리추얼 해보기 · 5분</button>
       </div>
-      <div className="sec" style={{ fontSize: 16 }}>페이셜 테라피 10동작 · 하나씩 연습</div>
+      <div className="sec" style={{ fontSize: 16 }}>페이셜 테라피 11동작 · 하나씩 연습</div>
       <div className="list">
         {MOVES.map((m, i) => (
           <button key={i} className="li" onClick={() => startFlow(today, 'move', [i])}>
             <span className="num" style={{ width: 36, height: 36, borderRadius: 12 }}>{i + 1}</span>
             <span className="t">{m.n}</span>
+            {m.video && <span className="pill soft" style={{ height: 24 }}>앰버서더 영상</span>}
             <span className="small muted">1분</span>
           </button>
         ))}

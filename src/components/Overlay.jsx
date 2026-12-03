@@ -82,7 +82,7 @@ function SwapSheet({ i }) {
           <button className="icb" onClick={() => setOverlay(null)} aria-label="닫기"><Icon n="x" /></button>
         </div>
         <div className="small muted" style={{ marginTop: 6, lineHeight: 1.6 }}>
-          10가지 동작 중 하나를 골라 주세요. 순서는 근육 풀기 → 림프 길 열기 → 끌어올리기로 자동 정리돼요.
+          11가지 동작 중 하나를 골라 주세요. 순서는 근육 풀기 → 림프 길 열기 → 끌어올리기로 자동 정리돼요.
         </div>
         {MOVES.map((M, m) => {
           const inR = flow.moves.includes(m), isCur = m === cur;
